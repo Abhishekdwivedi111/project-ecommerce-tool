@@ -1,14 +1,12 @@
-import streamlit as st
-from router import router
-from faq import ingest_faq_data, faq_chain
-from pathlib import Path
-from sql import sql_chain
-from smalltalk import talk
-
 import traceback
+import streamlit as st
+from pathlib import Path
 
 try:
-    from semantic_router.encoders import HuggingFaceEncoder
+    from router import router
+    from faq import ingest_faq_data, faq_chain
+    from sql import sql_chain
+    from smalltalk import talk
 except Exception:
     st.code(traceback.format_exc())
     st.stop()
