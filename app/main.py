@@ -12,13 +12,9 @@ except Exception:
     import sys
     import importlib.metadata as md
     st.write("Python:", sys.executable)
-    found = sorted(
-        (d.metadata["Name"] or "")
-        for d in md.distributions()
-        if any(k in (d.metadata["Name"] or "").lower()
-               for k in ("semantic", "llama", "sentence", "torch"))
-    )
-    st.write("Installed related packages:", found)
+    names = sorted((d.metadata["Name"] or "") for d in md.distributions())
+    st.write("Total installed packages:", len(names))
+    st.write(names[:80])
     st.stop()
 
 faqs_path = Path(__file__).parent / "resources/faq_data.csv"
