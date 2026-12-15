@@ -1,21 +1,9 @@
-import traceback
 import streamlit as st
+from router import router
+from faq import ingest_faq_data, faq_chain
 from pathlib import Path
-
-try:
-    from router import router
-    from faq import ingest_faq_data, faq_chain
-    from sql import sql_chain
-    from smalltalk import talk
-except Exception:
-    st.code(traceback.format_exc())
-    import sys
-    import importlib.metadata as md
-    st.write("Python:", sys.executable)
-    names = sorted((d.metadata["Name"] or "") for d in md.distributions())
-    st.write("Total installed packages:", len(names))
-    st.write(names[:80])
-    st.stop()
+from sql import sql_chain
+from smalltalk import talk
 
 faqs_path = Path(__file__).parent / "resources/faq_data.csv"
 ingest_faq_data(faqs_path)
