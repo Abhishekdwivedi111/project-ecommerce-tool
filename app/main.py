@@ -5,6 +5,14 @@ from pathlib import Path
 from sql import sql_chain
 from smalltalk import talk
 
+import traceback
+
+try:
+    from semantic_router.encoders import HuggingFaceEncoder
+except Exception:
+    st.code(traceback.format_exc())
+    st.stop()
+
 faqs_path = Path(__file__).parent / "resources/faq_data.csv"
 ingest_faq_data(faqs_path)
 # ── Page config ───────────────────────────────────────────────────────────────
