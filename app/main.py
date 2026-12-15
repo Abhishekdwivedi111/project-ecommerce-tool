@@ -9,6 +9,16 @@ try:
     from smalltalk import talk
 except Exception:
     st.code(traceback.format_exc())
+    import sys
+    import importlib.metadata as md
+    st.write("Python:", sys.executable)
+    found = sorted(
+        (d.metadata["Name"] or "")
+        for d in md.distributions()
+        if any(k in (d.metadata["Name"] or "").lower()
+               for k in ("semantic", "llama", "sentence", "torch"))
+    )
+    st.write("Installed related packages:", found)
     st.stop()
 
 faqs_path = Path(__file__).parent / "resources/faq_data.csv"
